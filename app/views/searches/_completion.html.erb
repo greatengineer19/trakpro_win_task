@@ -1,0 +1,9 @@
+<div id="<%= SearchBroadcast.completion_dom_id(search_id) %>" class="completion-status complete" aria-live="polite">
+  <% if failed_count == total_count %>
+    All sources failed. Search complete.
+  <% elsif failed_count.positive? %>
+    Search complete. <%= pluralize(failed_count, "source") %> failed.
+  <% else %>
+    Search complete.
+  <% end %>
+</div>

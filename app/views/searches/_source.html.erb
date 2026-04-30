@@ -1,0 +1,23 @@
+<section id="<%= SearchBroadcast.source_dom_id(search_id, source) %>" class="source source-<%= state %>">
+  <header class="source-header">
+    <h3><%= source_label(source) %></h3>
+    <span><%= state.to_s.humanize %></span>
+  </header>
+
+  <% if state.to_sym == :failed %>
+    <p class="source-error"><%= error.presence || "This source failed. The others will continue." %></p>
+  <% elsif results.any? %>
+    <ol class="result-list">
+      <% results.each do |result| %>
+        <li>
+          <%= link_to result.title, result.url, target: "_blank", rel: "noopener" %>
+          <% if result.snippet.present? %>
+            <p class="result-snippet"><%= truncate(result.snippet, length: 100, omission: "...") %></p>
+          <% end %>
+        </li>
+      <% end %>
+    </ol>
+  <% else %>
+    <p class="source-loading">Waiting for <%= source_label(source) %>...</p>
+  <% end %>
+</section>

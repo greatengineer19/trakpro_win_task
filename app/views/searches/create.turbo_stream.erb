@@ -1,0 +1,3 @@
+<%= turbo_stream.replace "search_workspace" do %>
+  <%= render "workspace", search_id: @search_id, query: @query %>
+<% end %>

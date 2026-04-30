@@ -1,0 +1,18 @@
+<section id="search_workspace" class="workspace">
+  <%= turbo_stream_from SearchBroadcast.channel(search_id) %>
+
+  <header class="workspace-header">
+    <p>Results for</p>
+    <h2><%= query %></h2>
+  </header>
+
+  <div class="results-grid">
+    <% SearchBroadcast::SOURCES.each do |source| %>
+      <%= render "source", search_id:, source:, state: :pending, results: [], error: nil %>
+    <% end %>
+  </div>
+
+  <div id="<%= SearchBroadcast.completion_dom_id(search_id) %>" class="completion-status" aria-live="polite">
+    Searching all sources...
+  </div>
+</section>

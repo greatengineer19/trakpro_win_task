@@ -1,0 +1,12 @@
+<main class="search-page">
+  <section class="search-panel">
+    <h1>Browser Search</h1>
+
+    <%= form_with url: searches_path, method: :post, class: "search-form", data: { turbo: true } do |form| %>
+      <%= form.search_field :query, placeholder: "Search YouTube, Hacker News, and Reddit", autocomplete: "off", autofocus: true, class: "search-input" %>
+      <%= form.submit "Search", class: "search-button" %>
+    <% end %>
+  </section>
+
+  <%= render "empty_state", message: "Submit a query to stream results from all three sources." %>
+</main>
