@@ -16,6 +16,10 @@ class SearchRequest < ApplicationRecord
   end
 
   def mark_started!
+    if completed_sources_count != 0 || failed_sources_count != 0
+      raise ArgumentError, "mark_started! can only be called when no sources have been processed (completed: #{completed_sources_count}, failed: #{failed_sources_count})"
+    end
+
     update!(
       status: "running",
       started_at: Time.current,

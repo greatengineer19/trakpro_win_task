@@ -1,20 +1,23 @@
 require "rails_helper"
 
 RSpec.describe SearchRequest, type: :model do
-  it "resets source statuses when started a second time" do
+  it "raises when mark_started! is called while sources are in progress" do
     sr = SearchRequest.create!(query: "rails")
     sr.mark_started!
-    sr.mark_source_finished!(:youtube, failed: false)
+    sr.mark_source_finished!(:youtube, failed: false) # 1 of 3 sources done
 
-    sr.mark_started! # re-dispatch the same search
+    expect { sr.mark_started! }.to raise_error(
+      ArgumentError,
+      /mark_started! can only be called when no sources have been processed/
+    )
 
+    # state must remain unchanged
     expect(sr.reload).to have_attributes(
       status: "running",
-      youtube_status: "pending",
-      completed_sources_count: 0,
+      youtube_status: "succeeded",
+      completed_sources_count: 1,
       failed_sources_count: 0
     )
-    expect(sr.started_at).to be_present
   end
 
   describe "validations" do
