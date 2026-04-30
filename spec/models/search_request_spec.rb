@@ -1,6 +1,22 @@
 require "rails_helper"
 
 RSpec.describe SearchRequest, type: :model do
+  it "resets source statuses when started a second time" do
+    sr = SearchRequest.create!(query: "rails")
+    sr.mark_started!
+    sr.mark_source_finished!(:youtube, failed: false)
+
+    sr.mark_started! # re-dispatch the same search
+
+    expect(sr.reload).to have_attributes(
+      status: "running",
+      youtube_status: "pending",
+      completed_sources_count: 0,
+      failed_sources_count: 0
+    )
+    expect(sr.started_at).to be_present
+  end
+
   describe "validations" do
     it "requires a query" do
       search_request = described_class.new(query: "")
